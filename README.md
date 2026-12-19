@@ -2,7 +2,7 @@
 
 The city after dark. Warm lamplight on stone.
 
-One of four themes in **Levantine Sunset** — two places, each at two depths.
+One of seven themes in **Levantine Sunset**: four places along the coast, at three depths.
 Clay and amber on a plum-leaning indigo base.
 
 ![Beirut](preview.png)
@@ -31,7 +31,8 @@ Then pick it from the theme menu, or `omarchy theme set "Beirut"`.
 
 The full set is in [`colors.toml`](colors.toml). Depth moves luminance only and
 place moves hue only, so the two axes stay independent: both depths of a place
-share every accent, and both places at a depth share the same luminance on every key.
+share every accent, and at each depth the places’ grounds are matched in
+lightness, so only their hue tells them apart.
 
 ## Wallpapers
 
@@ -50,49 +51,16 @@ All four are generated procedurally from this theme's own hex values — there a
 source photographs. Cycle them with `omarchy theme bg next`, or drop your own into
 `~/.config/omarchy/backgrounds/beirut/`.
 
-
 ## Boot and login screen
 
-![Beirut boot and login screen](preview-unlock.png)
-
-Omarchy styles the Plymouth boot splash and the SDDM login screen together, from
-this theme's `background`, `foreground` and `unlock.png`. Applying it is a
-**separate, one-time, root operation** — `omarchy theme set` does not touch either
-screen, so installing this theme leaves whatever greeter you already had:
-
-```sh
-omarchy plymouth set by theme beirut
-```
-
-The argument is the directory slug — the name `omarchy plymouth list` prints — not the
-display name. It needs root and rebuilds the initramfs, so give it a minute. To see what is
-currently applied (it prints the same slug), or to go back to the stock Omarchy screen:
-
-```sh
-omarchy plymouth current
-omarchy plymouth reset
-```
-
-`unlock.png` is the boot **logo mark** — a pointed arcade with a quiet lowercase
-`omarchy` beneath it, the same arcade that is the subject of `1-colonnade`. It is not
-a wallpaper and not the Hyprland lock screen, which uses your current background
-instead. `preview-unlock.png` is the composed 1920x1080 render above, and is what
-`omarchy plymouth switcher` shows in its picker.
-
-To render that preview yourself without applying anything:
-
-```sh
-omarchy plymouth preview '#171118' '#F0E5D3' unlock.png /tmp/preview.png
-```
-
-Note it opens the result fullscreen in `imv` when it finishes; close it to get your
-prompt back.
+For users in the `wheel` group, Omarchy recolours the boot splash and the login screen
+from this theme when it is applied; there is nothing extra to run.
 
 ## The rest of the collection
 
-[Batroun](https://github.com/gaius-codius/omarchy-batroun-theme) · [Batroun Noir](https://github.com/gaius-codius/omarchy-batroun-noir-theme) · [Beirut Noir](https://github.com/gaius-codius/omarchy-beirut-noir-theme)
+[Batroun](https://github.com/gaius-codius/omarchy-batroun-theme) · [Batroun Noir](https://github.com/gaius-codius/omarchy-batroun-noir-theme) · [Beirut Noir](https://github.com/gaius-codius/omarchy-beirut-noir-theme) · [Tyre](https://github.com/gaius-codius/omarchy-tyre-theme) · [Tyre Noir](https://github.com/gaius-codius/omarchy-tyre-noir-theme) · [Byblos](https://github.com/gaius-codius/omarchy-byblos-theme)
 
-All four, plus the generator that builds them:
+All seven, plus the generator that builds them:
 [levantine-sunset](https://github.com/gaius-codius/levantine-sunset)
 
 ## Optional: matching file-manager colours
